@@ -206,7 +206,13 @@ const projects = [
     ],
     link: null,
     linkLabel: "",
-    images: [],
+    images: [
+      {
+        src: "dashboard-kemiskinan-indonesia.jpg",
+        alt: "Dashboard Kemiskinan Indonesia untuk analisis 514 kabupaten/kota beserta KPI, perbandingan wilayah, kategori IPM, dan peringkat daerah tertinggi",
+        caption: "Dashboard analisis kemiskinan 514 kabupaten/kota di Indonesia.",
+      },
+    ],
   },
   {
     number: "05",
@@ -261,6 +267,83 @@ const projects = [
         src: "Screenshot 2026-10-26 142028.png",
         alt: "Daftar tugas dengan pencarian, filter status, prioritas, dan kontrol tugas",
         caption: "Daftar dan pengelolaan tugas.",
+      },
+    ],
+  },
+  {
+    number: "06",
+    slug: "coffeelo-ecommerce-kopi",
+    category: "WEB DEVELOPMENT",
+    title: "Coffeelo — E-Commerce & Admin Platform",
+    description:
+      "Aplikasi web e-commerce kopi spesialti full-stack yang menggabungkan storefront pelanggan interaktif dan dashboard operasional admin dengan autentikasi JWT, validasi Zod, serta database MySQL melalui Prisma ORM.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Express.js",
+      "Prisma",
+      "MySQL",
+    ],
+    contribution: [
+      "Membangun storefront pelanggan menggunakan React, TypeScript, Tailwind CSS, GSAP, dan Lenis",
+      "Mengembangkan REST API dengan Express.js, validasi Zod, dan autentikasi JWT berbasis peran (RBAC)",
+      "Merancang skema database MySQL dan manajemen stok transaksional menggunakan Prisma ORM",
+      "Mengimplementasikan alur pemesanan Express Pickup & Courier Delivery, pembayaran QRIS/Tunai, serta riwayat status pesanan",
+      "Menyediakan portal admin terpisah untuk analitik penjualan, manajemen katalog, dan pemrosesan pesanan",
+    ],
+    caseStudy: [
+      {
+        title: "Tantangan",
+        description:
+          "Kedai kopi spesialti membutuhkan pengalaman pemesanan online yang mulus bagi pelanggan sekaligus panel terintegrasi bagi admin untuk memantau pesanan, pembayaran, dan stok.",
+      },
+      {
+        title: "Pendekatan",
+        description:
+          "Saya membangun antarmuka pelanggan dan admin dengan React, TypeScript, dan Zustand, serta backend Express.js dan Prisma ORM di atas MySQL dengan isolasi sesi JWT dan validasi Zod.",
+      },
+      {
+        title: "Hasil",
+        description:
+          "Aplikasi mendukung katalog menu interaktif, kustomisasi varian, checkout Pickup/Delivery dengan pembayaran QRIS atau tunai, pelacakan status pesanan, serta portal admin operasional.",
+      },
+    ],
+    link: "https://github.com/MuhammadFadhil04/coffeelo",
+    linkLabel: "Lihat Source Code",
+    status:
+      "Galeri saat ini menampilkan antarmuka pelanggan; dokumentasi dashboard admin akan ditambahkan menyusul.",
+    images: [
+      {
+        src: "coffeelo-hero.jpg",
+        alt: "Halaman beranda storefront Coffeelo dengan hero section dan menu unggulan Iced Velvet Latte",
+        caption: "Tampilan hero storefront pelanggan Coffeelo.",
+      },
+      {
+        src: "coffeelo-philosophy.jpg",
+        alt: "Bagian Philosophy and Sourcing Coffeelo mengenai asal biji kopi Ethiopia Yirgacheffe",
+        caption: "Bagian Philosophy & Sourcing asal biji kopi.",
+      },
+      {
+        src: "coffeelo-menu.jpg",
+        alt: "Katalog menu Our Coffee lengkap dengan pencarian dan filter kategori minuman",
+        caption: "Halaman menu kopi dengan pencarian dan filter kategori.",
+      },
+      {
+        src: "coffeelo-signature.jpg",
+        alt: "Showcase menu Signature Coffee Caramel Macchiato lengkap dengan tasting notes dan harga",
+        caption: "Showcase resep unggulan dan profil cita rasa.",
+      },
+      {
+        src: "coffeelo-location.jpg",
+        alt: "Bagian lokasi Flagship Store Coffeelo Artisan House beserta peta interaktif dan jam buka",
+        caption: "Informasi lokasi flagship store dan peta interaktif.",
+      },
+      {
+        src: "coffeelo-footer.jpg",
+        alt: "Bagian CTA pemesanan dan footer Coffeelo dengan informasi pembayaran aman via Midtrans",
+        caption: "Bagian ajakan pemesanan dan footer layanan pelanggan.",
       },
     ],
   },
@@ -809,8 +892,10 @@ function App() {
                         <>SYS<span> / UML</span></>
                       ) : project.number === "04" ? (
                         <>DATA<span> / VIZ</span></>
-                      ) : (
+                      ) : project.number === "05" ? (
                         <>AI<span> / AUTO</span></>
+                      ) : (
+                        <>WEB<span> / SHOP</span></>
                       )}
                     </div>
                   </div>

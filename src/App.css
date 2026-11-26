@@ -574,6 +574,12 @@
     linear-gradient(135deg, #163c46, #101a2a);
 }
 
+.art-06 {
+  background:
+    radial-gradient(circle at 70% 30%, #7a462b 0, transparent 42%),
+    linear-gradient(135deg, #321f18, #10172a);
+}
+
 .project-art::after {
   position: absolute;
   width: 230px;
@@ -2084,4 +2090,3 @@ main,
     opacity: 1;
   }
 }
-
