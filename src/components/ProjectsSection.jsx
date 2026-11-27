@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { projectFilters, projects, toOptimizedWebp } from "../data/portfolioData";
+import { projectFilters, projects } from "../data/portfolioData";
 import { resetPointerGlow, updatePointerGlow } from "../utils/pointerGlow";
 import { ArrowUpRightIcon, ImageIcon } from "./Icons";
+import { MediaPicture } from "./MediaPicture";
 
 function ProjectVisualPreview({ project }) {
-  const baseUrl = import.meta.env.BASE_URL;
   const coverImage = project.images?.[0];
   const imageCount = project.images?.length || 0;
 
@@ -27,20 +27,14 @@ function ProjectVisualPreview({ project }) {
           </div>
           <div className="project-browser-viewport">
             <div className="project-parallax-inner">
-              <picture>
-                <source
-                  srcSet={`${baseUrl}${toOptimizedWebp(coverImage.src, { thumb: true })}`}
-                  type="image/webp"
-                />
-                <img
-                  src={`${baseUrl}${coverImage.src}`}
-                  alt={coverImage.alt}
-                  width={640}
-                  height={380}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <MediaPicture
+                fileName={coverImage.src}
+                alt={coverImage.alt}
+                width={640}
+                height={360}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
         </div>
@@ -150,7 +144,7 @@ export function ProjectsSection({ onSelectProject }) {
               className="bento-card project-card filter-animate-in"
               key={project.number}
               style={{ "--reveal-delay": `${index * 65}ms` }}
-              onPointerMove={(e) => updatePointerGlow(e, { tilt: true, maxTilt: 5 })}
+              onPointerMove={(e) => updatePointerGlow(e)}
               onPointerLeave={resetPointerGlow}
             >
               <a

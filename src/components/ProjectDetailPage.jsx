@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { projects, toOptimizedWebp } from "../data/portfolioData";
+import { projects } from "../data/portfolioData";
 import { updatePointerGlow } from "../utils/pointerGlow";
 import { AmbientBackdrop } from "./AmbientBackdrop";
 import { Footer } from "./ContactSection";
@@ -12,6 +12,7 @@ import {
   ExpandIcon,
   ImageIcon,
 } from "./Icons";
+import { MediaPicture } from "./MediaPicture";
 import { Navbar } from "./Navbar";
 
 /**
@@ -171,38 +172,23 @@ export function ProjectDetailPage({ project, onNavigateHome, onSelectProject }) 
               </div>
 
               {images.length > 0 ? (
-                <div
-                  className={`project-page-gallery-list${
-                    images.length > 1 ? " is-bento-gallery" : ""
-                  }`}
-                >
+                <div className="project-page-gallery-list">
                   {images.map((image, index) => (
-                    <figure
-                      className={`project-page-gallery-item${
-                        index === 0 && images.length > 2 ? " is-lead-shot" : ""
-                      }`}
-                      key={image.src}
-                    >
+                    <figure className="project-page-gallery-item" key={image.src}>
                       <button
                         type="button"
                         className="gallery-zoom-trigger"
                         onClick={(event) => openLightbox(index, event.currentTarget)}
                         aria-label={`Perbesar gambar: ${image.caption || image.alt}`}
                       >
-                        <picture>
-                          <source
-                            srcSet={`${portfolioUrl}${toOptimizedWebp(image.src)}`}
-                            type="image/webp"
-                          />
-                          <img
-                            src={`${portfolioUrl}${image.src}`}
-                            alt={image.alt}
-                            width={960}
-                            height={600}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </picture>
+                        <MediaPicture
+                          fileName={image.src}
+                          alt={image.alt}
+                          width={1024}
+                          height={575}
+                          loading="lazy"
+                          decoding="async"
+                        />
                         <span className="gallery-zoom-badge" aria-hidden="true">
                           <ExpandIcon size={15} />
                         </span>
@@ -332,17 +318,11 @@ export function ProjectDetailPage({ project, onNavigateHome, onSelectProject }) 
                 </button>
               )}
 
-              <picture>
-                <source
-                  srcSet={`${portfolioUrl}${toOptimizedWebp(activeImage.src)}`}
-                  type="image/webp"
-                />
-                <img
-                  src={`${portfolioUrl}${activeImage.src}`}
-                  alt={activeImage.alt}
-                  decoding="async"
-                />
-              </picture>
+              <MediaPicture
+                fileName={activeImage.src}
+                alt={activeImage.alt}
+                decoding="async"
+              />
 
               {images.length > 1 && (
                 <button
