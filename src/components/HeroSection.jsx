@@ -1,4 +1,4 @@
-import { profile, toOptimizedWebp } from "../data/portfolioData";
+import { profile } from "../data/portfolioData";
 import { resetPointerGlow, updatePointerGlow } from "../utils/pointerGlow";
 import {
   ArrowDownIcon,
@@ -85,7 +85,7 @@ export function HeroSection() {
         <div className="profile-frame">
           <picture>
             <source
-              srcSet={`${import.meta.env.BASE_URL}${toOptimizedWebp("profile.jpg")}`}
+              srcSet={`${import.meta.env.BASE_URL}optimized/profile.webp`}
               type="image/webp"
             />
             <img

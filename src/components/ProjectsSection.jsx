@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { projectFilters, projects } from "../data/portfolioData";
 import { resetPointerGlow, updatePointerGlow } from "../utils/pointerGlow";
 import { ArrowUpRightIcon, ImageIcon } from "./Icons";
-import { MediaPicture } from "./MediaPicture";
 
 function ProjectVisualPreview({ project }) {
+  const baseUrl = import.meta.env.BASE_URL;
   const coverImage = project.images?.[0];
   const imageCount = project.images?.length || 0;
 
@@ -27,8 +27,8 @@ function ProjectVisualPreview({ project }) {
           </div>
           <div className="project-browser-viewport">
             <div className="project-parallax-inner">
-              <MediaPicture
-                fileName={coverImage.src}
+              <img
+                src={`${baseUrl}${encodeURI(coverImage.src)}`}
                 alt={coverImage.alt}
                 width={640}
                 height={360}

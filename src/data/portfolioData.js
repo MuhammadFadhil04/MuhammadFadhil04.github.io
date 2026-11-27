@@ -436,17 +436,3 @@ export const profile = {
   gpa: "3,74",
   gpaNumeric: 3.74,
 };
-
-/**
- * Resolves an image filename in public/ to its sharp optimized WebP variant under public/optimized/,
- * or null for JPEG screenshots that already ship cleanly without double-compression blur.
- */
-export function toOptimizedWebp(fileName) {
-  const lower = fileName.toLowerCase();
-  if (lower !== "profile.jpg" && !lower.endsWith(".png")) {
-    return null;
-  }
-  const dotIndex = fileName.lastIndexOf(".");
-  const stem = dotIndex >= 0 ? fileName.slice(0, dotIndex) : fileName;
-  return encodeURI(`optimized/${stem}.webp`);
-}

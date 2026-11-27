@@ -12,7 +12,6 @@ import {
   ExpandIcon,
   ImageIcon,
 } from "./Icons";
-import { MediaPicture } from "./MediaPicture";
 import { Navbar } from "./Navbar";
 
 /**
@@ -181,8 +180,8 @@ export function ProjectDetailPage({ project, onNavigateHome, onSelectProject }) 
                         onClick={(event) => openLightbox(index, event.currentTarget)}
                         aria-label={`Perbesar gambar: ${image.caption || image.alt}`}
                       >
-                        <MediaPicture
-                          fileName={image.src}
+                        <img
+                          src={`${portfolioUrl}${encodeURI(image.src)}`}
                           alt={image.alt}
                           width={1024}
                           height={575}
@@ -318,8 +317,8 @@ export function ProjectDetailPage({ project, onNavigateHome, onSelectProject }) 
                 </button>
               )}
 
-              <MediaPicture
-                fileName={activeImage.src}
+              <img
+                src={`${portfolioUrl}${encodeURI(activeImage.src)}`}
                 alt={activeImage.alt}
                 decoding="async"
               />

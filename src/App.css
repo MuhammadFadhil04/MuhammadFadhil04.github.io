@@ -906,10 +906,7 @@ main,
   }
 }
 
-.profile-frame picture,
-.project-parallax-inner picture,
-.gallery-zoom-trigger picture,
-.lightbox-stage picture {
+.profile-frame picture {
   display: contents;
 }
 
@@ -1928,7 +1925,8 @@ main,
 
 .gallery-zoom-trigger {
   position: relative;
-  display: block;
+  display: flex;
+  justify-content: center;
   width: 100%;
   padding: 0;
   border: 0;
@@ -1938,7 +1936,8 @@ main,
 }
 
 .gallery-zoom-trigger img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
 }
 
