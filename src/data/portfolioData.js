@@ -212,7 +212,7 @@ export const projects = [
     linkLabel: "",
     images: [
       {
-        src: "dashboard-kemiskinan-indonesia.jpg",
+        src: "dashboard-kemiskinan-indonesia.png",
         alt: "Dashboard Kemiskinan Indonesia untuk analisis 514 kabupaten/kota beserta KPI, perbandingan wilayah, kategori IPM, dan peringkat daerah tertinggi",
         caption: "Dashboard analisis kemiskinan 514 kabupaten/kota di Indonesia.",
       },
